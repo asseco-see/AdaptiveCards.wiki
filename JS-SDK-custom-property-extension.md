@@ -80,14 +80,40 @@ export class TextInput extends Input {
 }
 ```
 
-4. Go to the `/source/nodejs/adaptivecards` folder and run the following commands:
+## Extending designer 
+
+1. To add new component version in designer you have to go to `source/nodejs/adaptivecards-designer/src/shared.ts ` and add the version:
+
+```ts
+export var SupportedTargetVersions: Adaptive.Version[] = [
+    Adaptive.Versions.v1_0,
+    Adaptive.Versions.v1_1,
+    Adaptive.Versions.v1_2,
+    Adaptive.Versions.v1_3,
+    // Added version
+    Adaptive.Versions.v1_4,
+];
+```
+
+2. After that you have to set the default target version in `source/nodejs/adaptivecards-designer/src/card-designer.ts`:
+
+```ts
+    . . .
+    private _targetVersion: Adaptive.Version = Adaptive.Versions.v1_4;
+    . . .
+```
+
+## Running the docs
+
+Got to `source/nodejs/` and run the following commands
 
 ```
 npm install
-npm run build
+npx lerna bootstrap
 
+npx lerna run build
+
+cd adaptivecards-site
+npx lerna run release
+npm start
 ```
-
-5. In the dist folder there is `index.html` file that includes the AdaptiveCards lib. You can open in and test the new property.
-
-After building you can locally install the package using `npm link`. After linking it locally, you can create a npm project and install the package using `npm link adaptivecards`.
